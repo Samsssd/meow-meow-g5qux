@@ -1,26 +1,138 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ── Color palette ── A warm, editorial feline world */
+  --cream: #f6f1e8;
+  --cream-deep: #ece3d2;
+  --ink: #1e1a14;
+  --ink-soft: #4b4239;
+  --ink-muted: #7a6f60;
+  --taupe: #e6dac6;
+  --taupe-deep: #d2c0a3;
+  --amber: #b88137;
+  --amber-soft: #d4a455;
+  --amber-glow: #e8c987;
+  --rose: #a0685b;
+  --moss: #5c6b4c;
+  --line: #d8cbb4;
+
+  /* ── Semantic surfaces ── */
+  --bg: var(--cream);
+  --surface: #fbf8f1;
+  --surface-raised: #fffefb;
+  --surface-sunken: var(--cream-deep);
+  --border: var(--line);
+  --accent: var(--amber);
+  --accent-soft: var(--amber-soft);
+
+  /* ── Typography ── */
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+
+  /* ── Spacing rhythm ── */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 7rem;
+  --space-2xl: 11rem;
+
+  /* ── Radius scale ── */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-xl: 44px;
+  --radius-full: 999px;
+
+  /* ── Shadows ── */
+  --shadow-soft: 0 2px 10px rgba(30, 26, 20, 0.06);
+  --shadow-card: 0 18px 50px -22px rgba(30, 26, 20, 0.28);
+  --shadow-float: 0 30px 80px -30px rgba(30, 26, 20, 0.35);
+
+  /* ── Motion ── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  * {
+    border-color: var(--border);
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  ::selection {
+    background: var(--amber-glow);
+    color: var(--ink);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .bg-bg { background-color: var(--bg); }
+  .bg-surface { background-color: var(--surface); }
+  .bg-surface-raised { background-color: var(--surface-raised); }
+  .bg-surface-sunken { background-color: var(--surface-sunken); }
+  .bg-accent { background-color: var(--accent); }
+  .bg-accent-soft { background-color: var(--accent-soft); }
+  .bg-taupe { background-color: var(--taupe); }
+  .bg-cream-deep { background-color: var(--cream-deep); }
+  .text-ink { color: var(--ink); }
+  .text-ink-soft { color: var(--ink-soft); }
+  .text-ink-muted { color: var(--ink-muted); }
+  .text-accent { color: var(--accent); }
+  .text-rose { color: var(--rose); }
+  .text-moss { color: var(--moss); }
+  .border-line { border-color: var(--border); }
+  .border-accent { border-color: var(--accent); }
+
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: radial-gradient(var(--ink) 0.5px, transparent 0.5px);
+    background-size: 4px 4px;
+  }
+
+  .hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
 }
